@@ -4,65 +4,69 @@
 const cursor = document.getElementById('cursor');
 const cursorFollower = document.getElementById('cursorFollower');
 
-let mouseX = 0;
-let mouseY = 0;
-let followerX = 0;
-let followerY = 0;
+if (cursor && cursorFollower) {
+  let mouseX = 0;
+  let mouseY = 0;
+  let followerX = 0;
+  let followerY = 0;
 
-document.body.classList.add('cursor-active');
+  document.body.classList.add('cursor-active');
 
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-});
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
 
-function animateCursor() {
-  const distX = mouseX - followerX;
-  const distY = mouseY - followerY;
+  function animateCursor() {
+    const distX = mouseX - followerX;
+    const distY = mouseY - followerY;
 
-  followerX += distX * 0.15;
-  followerY += distY * 0.15;
+    followerX += distX * 0.15;
+    followerY += distY * 0.15;
 
-  cursor.style.transform = `translate(${mouseX - 7}px, ${mouseY - 7}px)`;
-  cursorFollower.style.transform = `translate(${followerX - 35}px, ${followerY - 35}px)`;
+    cursor.style.transform = `translate(${mouseX - 7}px, ${mouseY - 7}px)`;
+    cursorFollower.style.transform = `translate(${followerX - 35}px, ${followerY - 35}px)`;
 
-  requestAnimationFrame(animateCursor);
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+
+  const interactiveEls = document.querySelectorAll('a, button, input, .service-card, .card-link, .nav-link');
+  interactiveEls.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px';
+      cursor.style.height = '18px';
+      cursor.style.backgroundColor = 'var(--color-accent)';
+      cursorFollower.style.width = '80px';
+      cursorFollower.style.height = '80px';
+      cursorFollower.style.backgroundColor = 'rgba(14, 165, 233, 0.2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      cursor.style.backgroundColor = 'var(--color-accent)';
+      cursorFollower.style.width = '40px';
+      cursorFollower.style.height = '40px';
+      cursorFollower.style.backgroundColor = 'transparent';
+    });
+  });
 }
-
-animateCursor();
-
-const interactiveEls = document.querySelectorAll('a, button, input, .service-card, .card-link, .nav-link');
-interactiveEls.forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '18px';
-    cursor.style.height = '18px';
-    cursor.style.backgroundColor = 'var(--color-accent)';
-    cursorFollower.style.width = '80px';
-    cursorFollower.style.height = '80px';
-    cursorFollower.style.backgroundColor = 'rgba(14, 165, 233, 0.2)';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px';
-    cursor.style.height = '10px';
-    cursor.style.backgroundColor = 'var(--color-accent)';
-    cursorFollower.style.width = '40px';
-    cursorFollower.style.height = '40px';
-    cursorFollower.style.backgroundColor = 'transparent';
-  });
-});
 
 /* ========================================
    Navbar scroll effect
    ======================================== */
 const navbar = document.getElementById('navbar');
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 20) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
+if (navbar) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+}
 
 /* ========================================
    Mobile menu toggle
@@ -70,15 +74,17 @@ window.addEventListener('scroll', () => {
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-navToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
-
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
   });
-});
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+    });
+  });
+}
 
 /* ========================================
    Reveal on scroll
