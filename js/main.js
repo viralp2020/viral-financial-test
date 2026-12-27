@@ -23,20 +23,19 @@ function animateCursor() {
   followerX += distX * 0.15;
   followerY += distY * 0.15;
 
-  cursor.style.transform = `translate(${mouseX - 5}px, ${mouseY - 5}px)`;
-  cursorFollower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px)`;
+  cursor.style.transform = `translate(${mouseX - 7}px, ${mouseY - 7}px)`;
+  cursorFollower.style.transform = `translate(${followerX - 35}px, ${followerY - 35}px)`;
 
   requestAnimationFrame(animateCursor);
 }
 
 animateCursor();
 
-// Cursor hover effects on interactive elements
 const interactiveEls = document.querySelectorAll('a, button, input, .service-card, .card-link, .nav-link');
 interactiveEls.forEach(el => {
   el.addEventListener('mouseenter', () => {
-    cursor.style.width = '16px';
-    cursor.style.height = '16px';
+    cursor.style.width = '18px';
+    cursor.style.height = '18px';
     cursor.style.backgroundColor = 'var(--color-accent)';
     cursorFollower.style.width = '80px';
     cursorFollower.style.height = '80px';
@@ -95,10 +94,30 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, {
   threshold: 0.1,
-  rootMargin: '0px 0px -80px 0px'
+  rootMargin: '0px 0px -100px 0px'
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
+
+/* ========================================
+   Image tilt effect on service cards
+   ======================================== */
+document.querySelectorAll('.service-card').forEach(card => {
+  const img = card.querySelector('img');
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -5;
+    const rotateY = ((x - centerX) / centerX) * 5;
+    img.style.transform = `scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    img.style.transform = 'scale(1) rotateX(0) rotateY(0)';
+  });
+});
 
 /* ========================================
    Calculator interactivity
