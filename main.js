@@ -1,4 +1,58 @@
 /* ========================================
+   Custom cursor
+   ======================================== */
+const cursor = document.getElementById('cursor');
+const cursorFollower = document.getElementById('cursorFollower');
+
+let mouseX = 0;
+let mouseY = 0;
+let followerX = 0;
+let followerY = 0;
+
+document.body.classList.add('cursor-active');
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  const distX = mouseX - followerX;
+  const distY = mouseY - followerY;
+
+  followerX += distX * 0.15;
+  followerY += distY * 0.15;
+
+  cursor.style.transform = `translate(${mouseX - 5}px, ${mouseY - 5}px)`;
+  cursorFollower.style.transform = `translate(${followerX - 20}px, ${followerY - 20}px)`;
+
+  requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+// Cursor hover effects on interactive elements
+const interactiveEls = document.querySelectorAll('a, button, input, .service-card, .card-link, .nav-link');
+interactiveEls.forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '16px';
+    cursor.style.height = '16px';
+    cursor.style.backgroundColor = 'var(--color-accent)';
+    cursorFollower.style.width = '80px';
+    cursorFollower.style.height = '80px';
+    cursorFollower.style.backgroundColor = 'rgba(14, 165, 233, 0.2)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    cursor.style.backgroundColor = 'var(--color-accent)';
+    cursorFollower.style.width = '40px';
+    cursorFollower.style.height = '40px';
+    cursorFollower.style.backgroundColor = 'transparent';
+  });
+});
+
+/* ========================================
    Navbar scroll effect
    ======================================== */
 const navbar = document.getElementById('navbar');
@@ -21,7 +75,6 @@ navToggle.addEventListener('click', () => {
   navLinks.classList.toggle('open');
 });
 
-// Close mobile menu when clicking a link
 document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
@@ -42,7 +95,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, {
   threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
+  rootMargin: '0px 0px -80px 0px'
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
@@ -86,7 +139,6 @@ function calculate() {
   input.addEventListener('input', calculate);
 });
 
-// Initialize on load
 calculate();
 
 /* ========================================
@@ -102,7 +154,6 @@ contactForm.addEventListener('submit', (e) => {
   submitBtn.textContent = 'Sending...';
   submitBtn.disabled = true;
 
-  // Simulate form submission
   setTimeout(() => {
     submitBtn.textContent = 'Message Sent!';
     submitBtn.style.background = '#10b981';
