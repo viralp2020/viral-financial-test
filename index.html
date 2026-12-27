@@ -6,7 +6,7 @@
   <title>Viral Patel — Financial Services</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -30,30 +30,29 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
+    <div class="hero-bg"></div>
     <div class="hero-container">
       <div class="hero-content">
-        <span class="badge">Finance · Wealth · Insurance</span>
-        <h1>Build wealth that lasts.<span class="accent"> For your family.</span></h1>
-        <p class="subtitle">Financial strategies, insurance, and retirement planning for families across the USA and Canada.</p>
-        <div class="hero-actions">
+        <span class="badge reveal">Finance · Wealth · Insurance</span>
+        <h1 class="reveal">Build wealth that lasts.<br><span class="accent">For your family.</span></h1>
+        <p class="subtitle reveal">Financial strategies, insurance, and retirement planning for families across the USA and Canada.</p>
+        <div class="hero-actions reveal">
           <a href="#services" class="btn btn-primary btn-large">Explore Services</a>
           <a href="#contact" class="btn btn-outline btn-large">Book a Call</a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="card-grid">
-          <div class="stat-card card-1">
-            <div class="stat-value">$0</div>
-            <div class="stat-label">Experience needed</div>
-          </div>
-          <div class="stat-card card-2">
-            <div class="stat-value">1:1</div>
-            <div class="stat-label">Mentorship included</div>
-          </div>
-          <div class="stat-card card-3">
-            <div class="stat-value">USA + CA</div>
-            <div class="stat-label">Partners welcome</div>
-          </div>
+      <div class="hero-stats reveal">
+        <div class="stat-card">
+          <div class="stat-value">$0</div>
+          <div class="stat-label">Experience needed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1:1</div>
+          <div class="stat-label">Mentorship included</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">USA + CA</div>
+          <div class="stat-label">Partners welcome</div>
         </div>
       </div>
     </div>
@@ -62,71 +61,96 @@
   <!-- Services Section -->
   <section class="services" id="services">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-badge">Our Services</span>
         <h2>One stop shop for your financial future</h2>
         <p>Everything you need to protect, grow, and transfer wealth — under one roof.</p>
       </div>
 
       <div class="services-grid">
-        <article class="service-card" data-card="1">
-          <div class="card-icon">🛡️</div>
-          <h3>Tax Saving Strategies</h3>
-          <p>Keep more of what you earn with smart, legal tax planning built around your income and goals.</p>
-          <ul class="card-features">
-            <li>Personalized tax review</li>
-            <li>Deduction optimization</li>
-            <li>Year-round planning</li>
-          </ul>
-          <a href="#contact" class="card-link">Learn more <span>→</span></a>
+        <article class="service-card reveal" data-card="1">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Tax planning" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Tax Saving Strategies</h3>
+            <p>Keep more of what you earn with smart, legal tax planning built around your income and goals.</p>
+            <ul class="card-features">
+              <li>Personalized tax review</li>
+              <li>Deduction optimization</li>
+              <li>Year-round planning</li>
+            </ul>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </div>
         </article>
 
-        <article class="service-card" data-card="2">
-          <div class="card-icon">📈</div>
-          <h3>Fixed Annuities &amp; IRA Rollovers</h3>
-          <p>SEP-IRA, 401(k), and Roth IRA rollovers with up to 40% bonus potential on qualifying products.</p>
-          <ul class="card-features">
-            <li>401(k) &amp; SEP-IRA rollovers</li>
-            <li>Roth IRA conversions</li>
-            <li>Fixed annuity options</li>
-          </ul>
-          <a href="#contact" class="card-link">Learn more <span>→</span></a>
+        <article class="service-card reveal" data-card="2">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1559526330-f373015b1ae8?auto=format&fit=crop&w=800&q=80" alt="Retirement planning" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Fixed Annuities &amp; IRA Rollovers</h3>
+            <p>SEP-IRA, 401(k), and Roth IRA rollovers with up to 40% bonus potential on qualifying products.</p>
+            <ul class="card-features">
+              <li>401(k) &amp; SEP-IRA rollovers</li>
+              <li>Roth IRA conversions</li>
+              <li>Fixed annuity options</li>
+            </ul>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </div>
         </article>
 
-        <article class="service-card" data-card="3">
-          <div class="card-icon">🎓</div>
-          <h3>Kids Education Planning</h3>
-          <p>Set your children up for success with education savings plans that grow with them.</p>
-          <ul class="card-features">
-            <li>529 plan guidance</li>
-            <li>Education savings accounts</li>
-            <li>Tuition cost forecasting</li>
-          </ul>
-          <a href="#contact" class="card-link">Learn more <span>→</span></a>
+        <article class="service-card reveal" data-card="3">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Education planning" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>Kids Education Planning</h3>
+            <p>Set your children up for success with education savings plans that grow with them.</p>
+            <ul class="card-features">
+              <li>529 plan guidance</li>
+              <li>Education savings accounts</li>
+              <li>Tuition cost forecasting</li>
+            </ul>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </div>
         </article>
 
-        <article class="service-card" data-card="4">
-          <div class="card-icon">📜</div>
-          <h3>SMART Will &amp; Trust</h3>
-          <p>Protect your legacy with wills and trusts designed to transfer wealth smoothly to your family.</p>
-          <ul class="card-features">
-            <li>Will preparation</li>
-            <li>Trust structuring</li>
-            <li>Estate planning review</li>
-          </ul>
-          <a href="#contact" class="card-link">Learn more <span>→</span></a>
+        <article class="service-card reveal" data-card="4">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1589829085413-56d8ae1ca80b?auto=format&fit=crop&w=800&q=80" alt="Estate planning" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>SMART Will &amp; Trust</h3>
+            <p>Protect your legacy with wills and trusts designed to transfer wealth smoothly to your family.</p>
+            <ul class="card-features">
+              <li>Will preparation</li>
+              <li>Trust structuring</li>
+              <li>Estate planning review</li>
+            </ul>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </div>
         </article>
 
-        <article class="service-card" data-card="5">
-          <div class="card-icon">❤️</div>
-          <h3>SMART Insurance</h3>
-          <p>Living benefits insurance that protects you while you're alive — not just after you're gone.</p>
-          <ul class="card-features">
-            <li>Living benefits</li>
-            <li>Term &amp; whole life</li>
-            <li>Policy review &amp; audit</li>
-          </ul>
-          <a href="#contact" class="card-link">Learn more <span>→</span></a>
+        <article class="service-card reveal" data-card="5">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1563152237-715c8309e5e9?auto=format&fit=crop&w=800&q=80" alt="Insurance" />
+            <div class="card-overlay"></div>
+          </div>
+          <div class="card-body">
+            <h3>SMART Insurance</h3>
+            <p>Living benefits insurance that protects you while you're alive — not just after you're gone.</p>
+            <ul class="card-features">
+              <li>Living benefits</li>
+              <li>Term &amp; whole life</li>
+              <li>Policy review &amp; audit</li>
+            </ul>
+            <a href="#contact" class="card-link">Learn more <span>→</span></a>
+          </div>
         </article>
       </div>
     </div>
@@ -134,8 +158,9 @@
 
   <!-- Interactive Feature: Savings Calculator -->
   <section class="calculator" id="calculator">
+    <div class="calc-bg"></div>
     <div class="container">
-      <div class="calc-wrapper">
+      <div class="calc-wrapper reveal">
         <div class="calc-content">
           <div class="section-badge">Tool</div>
           <h2>See what you could save</h2>
@@ -166,8 +191,9 @@
 
   <!-- About Section -->
   <section class="about" id="about">
+    <div class="about-bg"></div>
     <div class="container">
-      <div class="about-grid">
+      <div class="about-grid reveal">
         <div class="about-content">
           <span class="section-badge">About Viral</span>
           <h2>Financial planning built for your family</h2>
@@ -187,8 +213,10 @@
             </div>
           </div>
         </div>
-        <div class="about-visual">
-          <div class="about-image"></div>
+        <div class="about-visual reveal">
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a12726882ed?auto=format&fit=crop&w=800&q=80" alt="Viral Patel" />
+          </div>
         </div>
       </div>
     </div>
@@ -196,8 +224,9 @@
 
   <!-- Contact Section -->
   <section class="contact" id="contact">
+    <div class="contact-bg"></div>
     <div class="container">
-      <div class="contact-wrapper">
+      <div class="contact-wrapper reveal">
         <div class="contact-info">
           <span class="section-badge">Get in Touch</span>
           <h2>Let's build your financial future</h2>
@@ -213,7 +242,7 @@
             <a href="#" class="social-link">Facebook</a>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form reveal" id="contactForm">
           <div class="form-row">
             <div class="form-group">
               <label>Full Name</label>
@@ -241,7 +270,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
+      <div class="footer-content reveal">
         <div class="footer-brand">VP<span>.</span></div>
         <p class="footer-copy">© 2024 Viral Patel Financial Services. Built for families.</p>
         <div class="footer-links">

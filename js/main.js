@@ -29,6 +29,25 @@ document.querySelectorAll('.nav-link').forEach(link => {
 });
 
 /* ========================================
+   Reveal on scroll
+   ======================================== */
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+/* ========================================
    Calculator interactivity
    ======================================== */
 const incomeInput = document.getElementById('income');
@@ -103,7 +122,6 @@ contactForm.addEventListener('submit', (e) => {
    ======================================== */
 document.querySelectorAll('.service-card').forEach(card => {
   card.addEventListener('click', () => {
-    // Visual feedback: brief scale effect
     card.style.transform = 'scale(0.98)';
     setTimeout(() => {
       card.style.transform = '';
